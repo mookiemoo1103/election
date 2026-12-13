@@ -110,6 +110,37 @@ body{background:radial-gradient(ellipse at 50% -18%,#315b80 0,transparent 48%),l
 /* Transparent page canvas only; retain opaque title and contest panels */
 html,body{background:transparent!important}
 
+
+/* Green broadcast palette and stronger depth shadows */
+.page-title{
+ background:linear-gradient(105deg,#071b14 0%,#17442e 58%,#092319 100%)!important;
+ border-color:#397451!important;
+ box-shadow:0 16px 38px #000b,0 5px 18px #0008,inset 0 1px #ffffff18!important;
+}
+.race,.race.primary{
+ background:linear-gradient(145deg,#17402d 0%,#103322 68%,#092619 100%)!important;
+ border-color:#37694b!important;
+ box-shadow:0 14px 32px #000b,0 5px 12px #0007,inset 0 1px #ffffff12!important;
+}
+.race.primary{border-color:#a17c3d!important;background:linear-gradient(120deg,#205039 0%,#153b29 58%,#0d2b1d 100%)!important}
+.race:before{background:linear-gradient(180deg,#e4b553,#926d31)}
+.racehead{border-bottom-color:#47765a}
+.tag{border-color:#527a61;background:#071d13bb}
+.precincts{background:#061b12c9;border-color:#386448}
+.precinct-meter .precinct-track{background:#061a11;border-color:#386448}
+.candidate,.yn{
+ background:linear-gradient(155deg,#092318ee,#123a27ee)!important;
+ border-color:#37664a!important;
+ box-shadow:0 7px 18px #0008,inset 0 1px #ffffff12!important;
+}
+.track{background:#244b35;border-color:#3d7051}
+.fill{background:linear-gradient(90deg,#26965b,#70d99a)!important}
+.candidate:nth-child(2) .fill{background:linear-gradient(90deg,#b75e62,#f29a88)!important}
+.precinct-fill{background:linear-gradient(90deg,#27995a,#7be0a1)!important;box-shadow:0 0 12px #54c79a66}
+.race.result-updated{border-color:#9af5bd!important;box-shadow:0 0 0 1px #9af5bd,0 0 16px 5px #55e88d99,0 0 34px 9px #35c96d66,inset 0 0 18px #31cfff10!important}
+.race.contest-leading{border-color:#45ed83!important;box-shadow:0 0 0 1px #45ed83,0 0 18px 5px #2ee875aa,0 0 36px 10px #2ee87566,inset 0 0 20px #2ee87518!important}
+.race.contest-leading:before{background:linear-gradient(180deg,#a4ffc0,#22c55e)!important;box-shadow:0 0 14px #39ef75}
+
 </style>
 </head>
 <body>
