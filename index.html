@@ -21,6 +21,13 @@ body{margin:0;background:radial-gradient(ellipse at 15% 0%,#173657 0,transparent
 .precincts strong{color:#f1f6fb;font-size:12px;font-variant-numeric:tabular-nums}
 .precinct-track{height:4px;background:#2a4158;border-radius:9px;overflow:hidden;flex:1;max-width:110px}
 .precinct-fill{height:100%;width:0;background:var(--green);border-radius:9px}
+.precinct-percent{min-width:38px;text-align:right;color:#e9f2fb;font-weight:800;font-size:11px;font-variant-numeric:tabular-nums}
+.precinct-meter{display:flex;align-items:center;gap:9px;margin:-3px 0 10px}
+.precinct-meter .precinct-track{height:7px;max-width:none;flex:1}
+.precinct-meter-label{font-size:9px;color:#91a7bc;white-space:nowrap}
+.result-label{font-size:9px;color:#91a7bc;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.early-absentee{display:flex;justify-content:space-between;gap:8px;margin-top:8px;padding-top:7px;border-top:1px solid #28445f;color:#9db0c5;font-size:10px}
+.early-absentee strong{color:#e5edf6;font-size:11px;font-variant-numeric:tabular-nums}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
 .race{background:linear-gradient(145deg,#142b45,#0d2036);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 10px 28px #0002;min-width:0;display:flex;flex-direction:column}
 .race.primary{border-color:#896c39;background:linear-gradient(120deg,#1a3551,#11243a 62%,#202a35)}
@@ -56,26 +63,29 @@ body{margin:0;background:radial-gradient(ellipse at 15% 0%,#173657 0,transparent
 <section class="grid" aria-label="Election results">
  <article class="race primary">
   <div class="racehead"><div><div class="num">PARISHWIDE · 01</div><h2>St. Tammany Parish Sheriff</h2></div><span class="tag">RUNOFF</span></div>
-  <div class="precincts"><span>Precincts reporting</span><strong>— / 171</strong><div class="precinct-track"><div class="precinct-fill"></div></div></div>
+  <div class="precincts" data-reported="" data-total="171"><span>Precincts reporting</span><strong><span class="reported-count">—</span> / 171</strong></div>
+  <div class="precinct-meter"><span class="precinct-meter-label">PRECINCTS IN</span><div class="precinct-track"><div class="precinct-fill"></div></div><span class="precinct-percent">—%</span></div>
   <div class="candidates">
-   <div class="candidate"><div class="name">Robert Hodges</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Votes not yet reported</div></div>
-   <div class="candidate"><div class="name">Daniel Seuzeneau</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Votes not yet reported</div></div>
+   <div class="candidate"><div class="name">Robert Hodges</div><div class="party">Republican</div><div class="result"><div><div class="result-label">Total votes</div><strong class="votes">—</strong></div><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="early-absentee"><span>Early &amp; absentee</span><strong>— votes</strong></div></div>
+   <div class="candidate"><div class="name">Daniel Seuzeneau</div><div class="party">Republican</div><div class="result"><div><div class="result-label">Total votes</div><strong class="votes">—</strong></div><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="early-absentee"><span>Early &amp; absentee</span><strong>— votes</strong></div></div>
   </div>
  </article>
  <article class="race">
   <div class="racehead"><div><div class="num">JUDICIAL · 02</div><h2>22nd Judicial District Court</h2></div><span class="tag">DIVISION G</span></div>
-  <div class="precincts"><span>Precincts reporting · 22nd JDC district</span><strong>— / 212</strong><div class="precinct-track"><div class="precinct-fill"></div></div></div>
+  <div class="precincts" data-reported="" data-total="212"><span>Precincts reporting · 22nd JDC district</span><strong><span class="reported-count">—</span> / 212</strong></div>
+  <div class="precinct-meter"><span class="precinct-meter-label">PRECINCTS IN</span><div class="precinct-track"><div class="precinct-fill"></div></div><span class="precinct-percent">—%</span></div>
   <div class="candidates">
-   <div class="candidate"><div class="name">“Ben” Clayton</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Votes not yet reported</div></div>
-   <div class="candidate"><div class="name">Amanda A. Trosclair</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Votes not yet reported</div></div>
+   <div class="candidate"><div class="name">“Ben” Clayton</div><div class="party">Republican</div><div class="result"><div><div class="result-label">Total votes</div><strong class="votes">—</strong></div><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="early-absentee"><span>Early &amp; absentee</span><strong>— votes</strong></div></div>
+   <div class="candidate"><div class="name">Amanda A. Trosclair</div><div class="party">Republican</div><div class="result"><div><div class="result-label">Total votes</div><strong class="votes">—</strong></div><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="early-absentee"><span>Early &amp; absentee</span><strong>— votes</strong></div></div>
   </div>
  </article>
  <article class="race">
   <div class="racehead"><div><div class="num">EAST ST. TAMMANY · 03</div><h2>City Court Judge</h2></div><span class="tag">RUNOFF</span></div>
-  <div class="precincts"><span>Precincts reporting</span><strong>— / —</strong></div>
+  <div class="precincts" data-reported="" data-total=""><span>Precincts reporting</span><strong><span class="reported-count">—</span> / —</strong></div>
+  <div class="precinct-meter"><span class="precinct-meter-label">PRECINCTS IN</span><div class="precinct-track"><div class="precinct-fill"></div></div><span class="precinct-percent">—%</span></div>
   <div class="candidates">
-   <div class="candidate"><div class="name">d’Andrea McMooain Chatman</div><div class="party">Democrat</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Votes not yet reported</div></div>
-   <div class="candidate"><div class="name">Tracey Turgeau Powell</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Votes not yet reported</div></div>
+   <div class="candidate"><div class="name">d’Andrea McMooain Chatman</div><div class="party">Democrat</div><div class="result"><div><div class="result-label">Total votes</div><strong class="votes">—</strong></div><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="early-absentee"><span>Early &amp; absentee</span><strong>— votes</strong></div></div>
+   <div class="candidate"><div class="name">Tracey Turgeau Powell</div><div class="party">Republican</div><div class="result"><div><div class="result-label">Total votes</div><strong class="votes">—</strong></div><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="early-absentee"><span>Early &amp; absentee</span><strong>— votes</strong></div></div>
   </div>
  </article>
  <article class="race">
@@ -83,8 +93,8 @@ body{margin:0;background:radial-gradient(ellipse at 15% 0%,#173657 0,transparent
   <div class="precincts"><span>Precincts reporting</span><strong>— / 171</strong><div class="precinct-track"><div class="precinct-fill"></div></div></div>
   <p class="proposition-copy">Proposed five-year parishwide tax beginning April 1, 2027, supporting prosecution and court services.</p>
   <div class="yesno">
-   <div class="yn"><div class="yn-top"><strong>YES</strong><span>— votes · —%</span></div><div class="track"><div class="fill"></div></div></div>
-   <div class="yn"><div class="yn-top"><strong>NO</strong><span>— votes · —%</span></div><div class="track"><div class="fill"></div></div></div>
+   <div class="yn"><div class="yn-top"><strong>YES</strong><span>— votes · —%</span></div><div class="track"><div class="fill"></div></div><div class="early-absentee"><span>Early &amp; absentee</span><strong>— votes</strong></div></div>
+   <div class="yn"><div class="yn-top"><strong>NO</strong><span>— votes · —%</span></div><div class="track"><div class="fill"></div></div><div class="early-absentee"><span>Early &amp; absentee</span><strong>— votes</strong></div></div>
   </div>
  </article>
 </section>
@@ -102,6 +112,18 @@ function updateCountdown(){
 }
 updateCountdown();
 setInterval(updateCountdown,1000);
+
+// Precinct bars remain unfilled until verified reporting counts are supplied.
+document.querySelectorAll(".precincts").forEach(box=>{
+ const reported=Number(box.dataset.reported), total=Number(box.dataset.total);
+ const meter=box.nextElementSibling;
+ if(box.dataset.reported!=="" && Number.isFinite(reported) && total>0){
+  const pct=Math.max(0,Math.min(100,reported/total*100));
+  box.querySelector(".reported-count").textContent=reported.toLocaleString();
+  meter.querySelector(".precinct-fill").style.width=pct+"%";
+  meter.querySelector(".precinct-percent").textContent=pct.toFixed(1)+"%";
+ }
+});
 </script>
 </body>
 </html>
