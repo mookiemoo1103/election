@@ -97,9 +97,16 @@ def main():
             if race not in snapshot["races"]:
                 snapshot["races"][race] = {"url": url, "candidates": []}
 
-    OUT.write_text(json.dumps(snapshot, indent=2) + "\n")
+    payload = json.dumps(snapshot, indent=2) + "\n"
+    OUT.write_text(payload)
+    print(json.dumps({"refresh": snapshot["refresh"], "races": {k: v.get("candidates", []) for k, v in snapshot["races"].items()}}, indent=2))
     subprocess.run(["git", "config", "user.name", "github-actions[bot]"], cwd=ROOT, check=True)
     subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], cwd=ROOT, check=True)
+    # The site owner may commit while this scheduled scrape is running.
+    # Rebase safely by resetting to the latest main, then re-applying only our JSON snapshot.
+    subprocess.run(["git", "fetch", "origin", "main"], cwd=ROOT, check=True)
+    subprocess.run(["git", "reset", "--hard", "origin/main"], cwd=ROOT, check=True)
+    OUT.write_text(payload)
     subprocess.run(["git", "add", "results.json"], cwd=ROOT, check=True)
     changed = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode != 0
     if changed:
