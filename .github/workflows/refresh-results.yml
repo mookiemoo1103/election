@@ -1,6 +1,11 @@
 name: Refresh public election results
 
 on:
+  push:
+    branches: ["main"]
+    paths:
+      - "scripts/update_results.py"
+      - ".github/workflows/refresh-results.yml"
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
