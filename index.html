@@ -141,6 +141,78 @@ html,body{background:transparent!important}
 .race.contest-leading{border-color:#45ed83!important;box-shadow:0 0 0 1px #45ed83,0 0 18px 5px #2ee875aa,0 0 36px 10px #2ee87566,inset 0 0 20px #2ee87518!important}
 .race.contest-leading:before{background:linear-gradient(180deg,#a4ffc0,#22c55e)!important;box-shadow:0 0 14px #39ef75}
 
+
+/* Broadcast election palette: cool silver panels with patriotic red and blue accents */
+:root{
+ --white:#172334;
+ --muted:#536477;
+ --line:#c5cfda;
+ --gold:#b88935;
+ --green:#278653;
+}
+.page-title{
+ background:linear-gradient(105deg,#f8fafc 0%,#e7edf3 58%,#f5f7fa 100%)!important;
+ border:1px solid #c2ccd7!important;
+ border-bottom:4px solid #bd2938!important;
+ color:#172334!important;
+ box-shadow:0 16px 38px #07142645,0 5px 16px #07142626,inset 0 1px #ffffff!important;
+}
+.page-title h1{color:#14263b!important;text-shadow:0 1px 0 #fff!important}
+.page-title:before{color:#174b7a!important}
+.date{color:#174b7a!important}
+.race,.race.primary{
+ color:#172334!important;
+ background:linear-gradient(145deg,#ffffff 0%,#edf1f5 72%,#e4eaf0 100%)!important;
+ border:1px solid #c2ccd7!important;
+ box-shadow:0 14px 32px #07142638,0 5px 12px #07142620,inset 0 1px #ffffff!important;
+}
+.race.primary{
+ border-color:#9eb4c9!important;
+ border-top:3px solid #174f83!important;
+ background:linear-gradient(120deg,#ffffff 0%,#edf2f7 62%,#e4ebf2 100%)!important;
+}
+.race:before{background:linear-gradient(180deg,#174f83 0%,#c52d3d 100%)!important;box-shadow:0 0 10px #174f8333}
+.racehead{border-bottom:1px solid #cbd4de!important}
+.num{color:#174f83!important}
+.race h2{color:#172334!important}
+.tag{color:#174f83!important;border-color:#9fb2c5!important;background:#e7eef5!important}
+.precincts{
+ color:#526477!important;background:#e7edf3!important;border-color:#c4ced8!important;
+}
+.precincts strong{color:#172334!important}
+.precinct-meter-label,.result-label{color:#586b7e!important}
+.precinct-meter .precinct-track{background:#d5dde6!important;border-color:#bdc9d5!important}
+.precinct-fill{background:linear-gradient(90deg,#174f83,#3985c4)!important;box-shadow:0 0 9px #174f8340!important}
+.precinct-percent{color:#174f83!important}
+.candidate,.yn{
+ color:#172334!important;
+ background:linear-gradient(155deg,#ffffff 0%,#f0f3f6 100%)!important;
+ border:1px solid #cbd4de!important;
+ box-shadow:0 6px 16px #0c22351a,inset 0 1px #fff!important;
+}
+.name,.votes,.yn strong{color:#172334!important}
+.party,.pct,.yn-top span{color:#586b7e!important}
+.votes{text-shadow:none!important}
+.track{background:#d9e0e8!important;border:1px solid #c2ccd7!important}
+.fill{background:linear-gradient(90deg,#174f83,#4b91cb)!important}
+.candidate:nth-child(2) .fill{background:linear-gradient(90deg,#b92335,#e65a64)!important}
+.early-absentee{border-top:1px solid #d1d9e1!important;color:#586b7e!important}
+.early-absentee strong{color:#174f83!important}
+.proposition-copy{color:#526477!important}
+.countdown{background:linear-gradient(135deg,#173f68,#102b49)!important;border-color:#174f83!important;box-shadow:0 5px 16px #07142638,inset 0 1px #ffffff22!important}
+.countdown-label{color:#dce9f6!important}
+.countdown-time{color:#fff!important}
+.race.result-updated{
+ border-color:#174f83!important;
+ box-shadow:0 0 0 1px #174f83,0 0 15px 4px #3184c799,0 0 30px 8px #3184c755,0 14px 32px #07142638!important;
+}
+.race.contest-leading{
+ border-color:#278653!important;
+ box-shadow:0 0 0 1px #278653,0 0 15px 4px #39a86e88,0 0 30px 8px #39a86e44,0 14px 32px #07142638!important;
+}
+.race.contest-leading:before{background:linear-gradient(180deg,#43b879,#197747)!important;box-shadow:0 0 12px #39a86e}
+@media(prefers-reduced-motion:reduce){.race.result-updated{animation:none}}
+
 </style>
 </head>
 <body>
