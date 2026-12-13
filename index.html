@@ -52,6 +52,51 @@ body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3d5b 0,transparent
 .yn-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .yn strong{font-size:20px}.yn span{color:var(--muted);font-size:12px}
 @media(max-width:700px){.wrap{padding:12px}.page-title{align-items:flex-start;flex-direction:column;gap:9px}.top-tools{width:100%;justify-content:space-between;flex-wrap:wrap}.countdown{padding:7px 10px}.grid{grid-template-columns:1fr;grid-template-rows:auto}.race{padding:13px}.race h2{font-size:17px}.name{font-size:13px}.votes{font-size:22px}}
+
+/* Broadcast-style election night visual treatment */
+body{background:radial-gradient(ellipse at 50% -18%,#315b80 0,transparent 48%),linear-gradient(145deg,#081522 0%,#10263b 52%,#071321 100%);font-family:Arial,Helvetica,sans-serif}
+.wrap{max-width:1600px;padding:18px 24px 28px}
+.page-title{position:relative;isolation:isolate;overflow:hidden;margin:0 0 16px;padding:17px 20px;border:1px solid #35536e;border-bottom:3px solid #d6a344;border-radius:14px;background:linear-gradient(105deg,#071321 0%,#153653 58%,#0a1a2b 100%);box-shadow:0 12px 32px #0005}
+.page-title:before{content:"ELECTION NIGHT  /  LIVE RESULTS";display:block;position:absolute;left:20px;top:5px;color:#e8bd68;font-size:9px;font-weight:900;letter-spacing:.2em}
+.page-title h1{padding-top:7px;font-size:clamp(21px,2.5vw,31px);font-weight:900;letter-spacing:-.045em;text-transform:uppercase;text-shadow:0 2px 14px #0008}
+.top-tools{gap:16px}
+.countdown{border:1px solid #b98c40;border-radius:9px;padding:9px 14px;background:linear-gradient(135deg,#302719,#111f2d);box-shadow:inset 0 1px #ffffff14,0 4px 14px #0005}
+.countdown-label{color:#f3d28f;font-size:9px}
+.countdown-time{font-size:clamp(20px,2.4vw,28px);color:#fff;font-weight:900;letter-spacing:.08em}
+.date{font-size:10px;color:#d6e5f3}
+.grid{gap:15px}
+.race{position:relative;overflow:hidden;padding:17px;border:1px solid #36536d;border-radius:12px;background:linear-gradient(145deg,#19344d 0%,#10253a 72%,#0b1d30 100%);box-shadow:0 12px 28px #0004,inset 0 1px #ffffff0b}
+.race:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#e4b553,#926d31);opacity:.9}
+.race.primary{border-color:#a17c3d;background:linear-gradient(120deg,#203f5b 0%,#142d45 58%,#0d2034 100%)}
+.racehead{position:relative;padding-bottom:11px;margin-bottom:12px;border-bottom:1px solid #456078}
+.num{font-size:9px;color:#e8bd68;letter-spacing:.18em}
+.race h2{font-size:clamp(17px,1.8vw,22px);font-weight:850;letter-spacing:-.025em}
+.tag{border-color:#617b92;background:#07172688;color:#dce8f2;font-size:9px;letter-spacing:.1em}
+.precincts{background:#071827a8;border:1px solid #34516a;border-radius:7px;padding:7px 10px;font-size:10px}
+.precinct-meter{margin:0 2px 12px}
+.precinct-meter-label{font-size:8px;font-weight:900;letter-spacing:.13em;color:#9db5c9}
+.precinct-meter .precinct-track{height:8px;background:#071827;border:1px solid #34516a}
+.precinct-fill{background:linear-gradient(90deg,#35a9a0,#74d7b0);box-shadow:0 0 12px #54c79a55}
+.precinct-percent{font-size:11px;color:#c9f3df}
+.candidate{padding:13px;border:1px solid #35536b;border-radius:8px;background:linear-gradient(155deg,#0b1c2cdd,#102b43dd);box-shadow:inset 0 1px #ffffff0a}
+.name{font-size:clamp(13px,1.35vw,17px);font-weight:800}
+.party{color:#a9bfd1;font-size:9px;text-transform:uppercase;letter-spacing:.08em}
+.result{padding-top:14px}
+.result-label{color:#9eb4c7;font-size:8px;letter-spacing:.16em}
+.votes{font-size:clamp(25px,2.7vw,34px);line-height:1.05;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px #0006}
+.pct{font-size:13px;color:#d8e6f2}
+.track{height:8px;background:#263e53;border:1px solid #3b5870}
+.fill{background:linear-gradient(90deg,#388cc9,#78c9f2)}
+.candidate:nth-child(2) .fill{background:linear-gradient(90deg,#b75e62,#f29a88)}
+.early-absentee{border-top:1px solid #35536b;color:#a9bfd1;font-size:9px}
+.early-absentee strong{color:#f0d28f;font-size:11px}
+.proposition-copy{color:#b9cddd;font-size:10px;line-height:1.45}
+.yn{background:linear-gradient(155deg,#0b1c2cdd,#102b43dd);border:1px solid #35536b;border-radius:8px;padding:13px}
+.yn strong{font-size:23px;color:#f5f8fc;letter-spacing:.05em}
+.yn-top span{font-size:11px;color:#c5d6e4;font-weight:700}
+@media(max-width:700px){.wrap{padding:10px}.page-title{padding:20px 13px 13px;gap:9px}.page-title:before{left:13px;font-size:8px}.page-title h1{font-size:20px}.top-tools{align-items:flex-start}.date{align-self:center}.race{padding:13px}.candidate{padding:10px}.votes{font-size:24px}}
+@media(min-width:1100px){.grid{align-items:stretch}.race{min-height:290px}}
+
 </style>
 </head>
 <body>
