@@ -75,11 +75,11 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:17px;color:#
   <a class="btn" href="https://votes.decisiondeskhq.com/elections/2026-12-12/louisiana/st-tammany" target="_blank" rel="noopener">Additional results source ↗</a>
  </div>
  <div class="notice"><strong>Live source access:</strong> These publicly available result pages do not require Louisiana SOS media credentials. DDHQ currently lists the sheriff, East St. Tammany City Court, and parishwide sales-tax contests. Its St. Tammany list does not include the 22nd Judicial District Court, Division G, so use the official Louisiana results portal for that contest. Figures remain unofficial until certified.</div>
- <div class="update"><span>Dashboard loaded: <span id="loaded">—</span></span><span>Auto-refreshes public result panels every 60 seconds</span></div>
+ <div class="update"><span>Dashboard loaded: <span id="loaded">—</span></span><span>Auto-refreshes public result panels every 15 seconds</span></div>
 </section>
 <section class="source">
  <h3>Live public results · Decision Desk HQ</h3>
- <p>These public race-result pages are refreshed automatically every 60 seconds. When the provider posts new totals, the embedded panels will pick them up without you needing to reload this dashboard. If an embedded view is blocked, use its Open Live Results link.</p>
+ <p>These public race-result pages are refreshed automatically every 15 seconds. When the provider posts new totals, the embedded panels will pick them up without you needing to reload this dashboard. If an embedded view is blocked, use its Open Live Results link.</p>
  <div class="actions">
   <a class="btn" href="https://voterportal.sos.la.gov/graphical" target="_blank" rel="noopener">Division G · Official SOS results ↗</a>
   <a class="btn gold" href="https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-st-tammany-parish-sheriff-runoff" target="_blank" rel="noopener">Sheriff · Open live results ↗</a>
@@ -98,7 +98,7 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:17px;color:#
 function stamp(){document.getElementById('loaded').textContent=new Date().toLocaleString('en-US',{timeZone:'America/Chicago',dateStyle:'medium',timeStyle:'medium',timeZoneName:'short'});}
 stamp();
 const liveFrames=[...document.querySelectorAll('.embed-card iframe')];
-setInterval(()=>{liveFrames.forEach(frame=>{try{frame.contentWindow.location.reload();}catch(_){frame.src=frame.src;}});stamp();},60000);
+setInterval(()=>{liveFrames.forEach(frame=>{try{frame.contentWindow.location.reload();}catch(_){frame.src=frame.src;}});stamp();},15000);
 </script>
 </body>
 </html>
