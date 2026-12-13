@@ -35,7 +35,7 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:17px;color:#
  <div class="date"><strong>ST. TAMMANY PARISH</strong><br>Louisiana · Central Time</div>
 </section>
 <section class="grid" aria-label="Election contests">
- <article class="race primary">
+ <article class="race primary" data-race="sheriff">
   <div class="racehead"><div><div class="num">01 / PARISHWIDE</div><h3>St. Tammany Parish Sheriff</h3></div><span class="tag">RUNOFF</span></div>
   <div class="candidates">
    <div class="candidate"><div class="name">Robert Hodges</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Awaiting official vote totals</div></div>
@@ -49,14 +49,14 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:17px;color:#
    <div class="candidate"><div class="name">Amanda A. Trosclair</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Awaiting official vote totals</div></div>
   </div>
  </article>
- <article class="race">
+ <article class="race" data-race="city_court">
   <div class="racehead"><div><div class="num">03 / EAST ST. TAMMANY</div><h3>City Court Judge</h3></div><span class="tag">RUNOFF</span></div>
   <div class="candidates">
    <div class="candidate"><div class="name">d’Andrea McMooain Chatman</div><div class="party">Democrat</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Awaiting official vote totals</div></div>
    <div class="candidate"><div class="name">Tracey Turgeau Powell</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Awaiting official vote totals</div></div>
   </div>
  </article>
- <article class="race" style="grid-column:1/-1">
+ <article class="race" data-race="proposition" style="grid-column:1/-1">
   <div class="racehead"><div><div class="num">04 / PARISHWIDE PROPOSITION</div><h3>0.25% Sales &amp; Use Tax</h3></div><span class="tag">5 YEARS</span></div>
   <div class="propbox"><div class="propquestion">Proposed five-year parishwide sales and use tax, beginning April 1, 2027. Proceeds would support criminal prosecution and court services, including the District Attorney, 22nd Judicial District Courts, Justice Center, DNA Lab, Coroner’s Office and Parish Correctional Facility.</div>
    <div class="yesno"><div class="yn"><strong>YES</strong><span>— votes · —%</span><div class="track"><div class="fill"></div></div></div><div class="yn"><strong>NO</strong><span>— votes · —%</span><div class="track"><div class="fill"></div></div></div></div>
@@ -69,15 +69,68 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:17px;color:#
  <div class="actions">
   <a class="btn gold" href="https://voterportal.sos.la.gov/graphical" target="_blank" rel="noopener">Open Louisiana official live results ↗</a>
   <a class="btn" href="https://www.stprov.org/" target="_blank" rel="noopener">St. Tammany Registrar of Voters ↗</a>
+  <a class="btn" href="https://votes.decisiondeskhq.com/elections/2026-12-12/louisiana/st-tammany" target="_blank" rel="noopener">DDHQ live results ↗</a>
   <a class="btn" href="https://votes.decisiondeskhq.com/elections/2026-12-12/louisiana/st-tammany" target="_blank" rel="noopener">Additional results source ↗</a>
  </div>
- <div class="notice"><strong>Live-data connection pending:</strong> Candidate bars intentionally show dashes rather than invented vote totals. Louisiana’s fastest election-night XML feed requires a media access key and secret issued by the Secretary of State. This public page does not expose credentials or present unverified numbers as official results.</div>
- <div class="update"><span>Dashboard loaded: <span id="loaded">—</span></span><span>Official results are subject to change until certified.</span></div>
+ <div class="notice"><strong>Public results feed:</strong> Sheriff, East St. Tammany City Court, and the parishwide sales-tax proposition are refreshed from publicly viewable Decision Desk HQ race pages every five minutes. The 22nd Judicial District Court, Division G is not listed in DDHQ’s St. Tammany results set, so that race remains unpopulated here until a public result source can be verified. All figures are unofficial until certified.</div>
+ <div class="update"><span>Dashboard loaded: <span id="loaded">—</span></span><span id="feed-status">Connecting to public results feed…</span></div>
 </section>
 <footer><span>St. Tammany Parish Election Results · December 12, 2026</span><span>Primary source: <a href="https://voterportal.sos.la.gov/graphical">Louisiana Secretary of State</a></span></footer>
 </main>
 <script>
 document.getElementById('loaded').textContent=new Date().toLocaleString('en-US',{timeZone:'America/Chicago',dateStyle:'medium',timeStyle:'medium',timeZoneName:'short'});
+
+const publicResultsUrl='https://raw.githubusercontent.com/mookiemoo1103/election/main/results.json';
+const fmt=n=>Number(n).toLocaleString('en-US');
+function applyRace(key,data){
+ const card=document.querySelector('[data-race="'+key+'"]');
+ if(!card||!data||!Array.isArray(data.candidates))return 0;
+ let applied=0;
+ card.querySelectorAll('.candidate').forEach(node=>{
+  const label=node.querySelector('.name')?.textContent.trim().toLowerCase()||'';
+  const item=data.candidates.find(x=>{
+   const name=(x.candidate||'').toLowerCase();
+   return name.includes(label)||label.includes(name)||
+    (key==='sheriff'&&((label.includes('hodges')&&name.includes('hodges'))||(label.includes('seuzeneau')&&name.includes('seuzeneau'))))||
+    (key==='city_court'&&((label.includes('chatman')&&name.includes('chatman'))||(label.includes('powell')&&name.includes('powell'))));
+  });
+  if(!item)return;
+  node.querySelector('.votes').textContent=fmt(item.votes);
+  node.querySelector('.pct').textContent=(item.pct==null?'—':Number(item.pct).toFixed(2)+'%');
+  node.querySelector('.fill').style.width=(item.pct==null?0:Math.max(0,Math.min(100,item.pct)))+'%';
+  node.querySelector('.pending').textContent='Public DDHQ results · unofficial';
+  applied++;
+ });
+ if(key==='proposition'){
+  card.querySelectorAll('.yn').forEach(node=>{
+   const choice=node.querySelector('strong')?.textContent.trim().toLowerCase();
+   const item=data.candidates.find(x=>(x.candidate||'').toLowerCase()===choice);
+   if(!item)return;
+   const span=node.querySelector('span');
+   if(span)span.textContent=fmt(item.votes)+' votes · '+(item.pct==null?'—':Number(item.pct).toFixed(2)+'%');
+   const fill=node.querySelector('.fill');
+   if(fill)fill.style.width=(item.pct==null?0:Math.max(0,Math.min(100,item.pct)))+'%';
+   applied++;
+  });
+ }
+ return applied;
+}
+async function refreshPublicResults(){
+ const status=document.getElementById('feed-status');
+ try{
+  const response=await fetch(publicResultsUrl+'?t='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const snapshot=await response.json();
+  let count=0;
+  for(const key of ['sheriff','city_court','proposition'])count+=applyRace(key,snapshot.races?.[key]);
+  const stamp=snapshot.updated_at?new Date(snapshot.updated_at).toLocaleTimeString('en-US',{timeZone:'America/Chicago'}):'unknown';
+  status.textContent=count?'Public results snapshot · '+stamp+' CT · '+count+' figures':'Public feed reachable; waiting for parsed results';
+ }catch(error){
+  status.textContent='Public results feed temporarily unavailable · use source links below';
+ }
+}
+refreshPublicResults();
+setInterval(refreshPublicResults,30000);
 </script>
 </body>
 </html>
