@@ -1,7 +1,7 @@
 {
   "source": "Decision Desk HQ public race pages",
   "source_url": "https://votes.decisiondeskhq.com/elections/2026-12-12/louisiana/st-tammany",
-  "updated_at": "2026-12-13T01:15:04.307Z",
+  "updated_at": "2026-12-13T01:15:34.060368+00:00",
   "races": {
     "sheriff": {
       "url": "https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-st-tammany-parish-sheriff-runoff",
@@ -17,8 +17,8 @@
     }
   },
   "refresh": {
-    "sheriff": "awaiting first scheduled scrape",
-    "city_court": "awaiting first scheduled scrape",
-    "proposition": "awaiting first scheduled scrape"
+    "sheriff": "unavailable: HTTPError",
+    "city_court": "unavailable: HTTPError",
+    "proposition": "unavailable: HTTPError"
   }
 }
