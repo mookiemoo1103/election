@@ -72,65 +72,28 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:17px;color:#
   <a class="btn" href="https://votes.decisiondeskhq.com/elections/2026-12-12/louisiana/st-tammany" target="_blank" rel="noopener">DDHQ live results ↗</a>
   <a class="btn" href="https://votes.decisiondeskhq.com/elections/2026-12-12/louisiana/st-tammany" target="_blank" rel="noopener">Additional results source ↗</a>
  </div>
- <div class="notice"><strong>Public results feed:</strong> Sheriff, East St. Tammany City Court, and the parishwide sales-tax proposition are refreshed from publicly viewable Decision Desk HQ race pages every five minutes. The 22nd Judicial District Court, Division G is not listed in DDHQ’s St. Tammany results set, so that race remains unpopulated here until a public result source can be verified. All figures are unofficial until certified.</div>
- <div class="update"><span>Dashboard loaded: <span id="loaded">—</span></span><span id="feed-status">Connecting to public results feed…</span></div>
+ <div class="notice"><strong>Live source access:</strong> These publicly available result pages do not require Louisiana SOS media credentials. DDHQ currently lists the sheriff, East St. Tammany City Court, and parishwide sales-tax contests. Its St. Tammany list does not include the 22nd Judicial District Court, Division G, so use the official Louisiana results portal for that contest. Figures remain unofficial until certified.</div>
+ <div class="update"><span>Dashboard loaded: <span id="loaded">—</span></span><span>Public results sources linked below</span></div>
+</section>
+<section class="source">
+ <h3>Live public results · Decision Desk HQ</h3>
+ <p>These are public race-result pages. If the embedded view is blocked by the provider, use the matching Open Live Results link to view the same live source directly.</p>
+ <div class="actions">
+  <a class="btn gold" href="https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-st-tammany-parish-sheriff-runoff" target="_blank" rel="noopener">Sheriff · Open live results ↗</a>
+  <a class="btn" href="https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-east-st-tammany-city-court-judge-runoff" target="_blank" rel="noopener">City Court Judge · Open live results ↗</a>
+  <a class="btn" href="https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-st-tammany-parish-proposition-025-su-tax-nonpartisan-ballot-question" target="_blank" rel="noopener">0.25% Sales Tax · Open live results ↗</a>
+ </div>
+ <div class="embed-grid">
+  <div class="embed-card"><strong>St. Tammany Parish Sheriff</strong><iframe title="DDHQ St. Tammany Sheriff live results" loading="lazy" src="https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-st-tammany-parish-sheriff-runoff"></iframe></div>
+  <div class="embed-card"><strong>East St. Tammany City Court Judge</strong><iframe title="DDHQ East St. Tammany City Court Judge live results" loading="lazy" src="https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-east-st-tammany-city-court-judge-runoff"></iframe></div>
+  <div class="embed-card"><strong>Parishwide 0.25% Sales &amp; Use Tax</strong><iframe title="DDHQ St. Tammany 0.25 percent sales tax live results" loading="lazy" src="https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-st-tammany-parish-proposition-025-su-tax-nonpartisan-ballot-question"></iframe></div>
+ </div>
 </section>
 <footer><span>St. Tammany Parish Election Results · December 12, 2026</span><span>Primary source: <a href="https://voterportal.sos.la.gov/graphical">Louisiana Secretary of State</a></span></footer>
 </main>
 <script>
 document.getElementById('loaded').textContent=new Date().toLocaleString('en-US',{timeZone:'America/Chicago',dateStyle:'medium',timeStyle:'medium',timeZoneName:'short'});
 
-const publicResultsUrl='https://raw.githubusercontent.com/mookiemoo1103/election/main/results.json';
-const fmt=n=>Number(n).toLocaleString('en-US');
-function applyRace(key,data){
- const card=document.querySelector('[data-race="'+key+'"]');
- if(!card||!data||!Array.isArray(data.candidates))return 0;
- let applied=0;
- card.querySelectorAll('.candidate').forEach(node=>{
-  const label=node.querySelector('.name')?.textContent.trim().toLowerCase()||'';
-  const item=data.candidates.find(x=>{
-   const name=(x.candidate||'').toLowerCase();
-   return name.includes(label)||label.includes(name)||
-    (key==='sheriff'&&((label.includes('hodges')&&name.includes('hodges'))||(label.includes('seuzeneau')&&name.includes('seuzeneau'))))||
-    (key==='city_court'&&((label.includes('chatman')&&name.includes('chatman'))||(label.includes('powell')&&name.includes('powell'))));
-  });
-  if(!item)return;
-  node.querySelector('.votes').textContent=fmt(item.votes);
-  node.querySelector('.pct').textContent=(item.pct==null?'—':Number(item.pct).toFixed(2)+'%');
-  node.querySelector('.fill').style.width=(item.pct==null?0:Math.max(0,Math.min(100,item.pct)))+'%';
-  node.querySelector('.pending').textContent='Public DDHQ results · unofficial';
-  applied++;
- });
- if(key==='proposition'){
-  card.querySelectorAll('.yn').forEach(node=>{
-   const choice=node.querySelector('strong')?.textContent.trim().toLowerCase();
-   const item=data.candidates.find(x=>(x.candidate||'').toLowerCase()===choice);
-   if(!item)return;
-   const span=node.querySelector('span');
-   if(span)span.textContent=fmt(item.votes)+' votes · '+(item.pct==null?'—':Number(item.pct).toFixed(2)+'%');
-   const fill=node.querySelector('.fill');
-   if(fill)fill.style.width=(item.pct==null?0:Math.max(0,Math.min(100,item.pct)))+'%';
-   applied++;
-  });
- }
- return applied;
-}
-async function refreshPublicResults(){
- const status=document.getElementById('feed-status');
- try{
-  const response=await fetch(publicResultsUrl+'?t='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const snapshot=await response.json();
-  let count=0;
-  for(const key of ['sheriff','city_court','proposition'])count+=applyRace(key,snapshot.races?.[key]);
-  const stamp=snapshot.updated_at?new Date(snapshot.updated_at).toLocaleTimeString('en-US',{timeZone:'America/Chicago'}):'unknown';
-  status.textContent=count?'Public results snapshot · '+stamp+' CT · '+count+' figures':'Public feed reachable; waiting for parsed results';
- }catch(error){
-  status.textContent='Public results feed temporarily unavailable · use source links below';
- }
-}
-refreshPublicResults();
-setInterval(refreshPublicResults,30000);
 </script>
 </body>
 </html>
