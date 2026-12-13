@@ -20,6 +20,8 @@
 .propbox{margin-top:18px;padding:14px;border-radius:12px;background:#07172975;border:1px solid #28445f;position:relative;z-index:1}.propquestion{font-size:13px;color:#d3e0ed}.yesno{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.yn{padding:12px;border:1px solid #28445f;border-radius:10px}.yn strong{font-size:17px}.yn span{float:right;color:var(--muted);font-size:13px}
 .source{margin-top:22px;background:#0b1d31;border:1px solid var(--line);border-radius:16px;padding:20px}.source h3{margin:0 0 6px;font-size:18px}.source p{margin:0;color:var(--muted);font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #3c5c7c;color:#edf6ff;background:#16314d;padding:10px 14px;border-radius:10px;font-weight:700;font-size:13px}.btn.gold{background:#e9b650;color:#182538;border-color:#e9b650}.update{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px;color:#8098af;font-size:11px}
 .notice{margin-top:16px;padding:13px 15px;border-left:3px solid var(--gold);background:#f5bd550d;color:#c5d3e1;font-size:12px;border-radius:0 9px 9px 0}
+.embed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.embed-card{min-width:0;border:1px solid var(--line);border-radius:12px;background:#07172975;padding:12px}.embed-card strong{display:block;font-size:13px;margin-bottom:10px}.embed-card iframe{display:block;width:100%;height:440px;border:1px solid #29445e;border-radius:8px;background:#fff}
+@media(max-width:850px){.embed-grid{grid-template-columns:1fr}.embed-card iframe{height:520px}}
 footer{margin-top:30px;border-top:1px solid var(--line);padding-top:17px;color:#7189a2;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:#9bb9d4}
 @media(max-width:680px){.wrap{padding:18px 13px 40px}.top{align-items:flex-start}.live{font-size:10px}.hero{display:block}.date{text-align:left;margin-top:12px}.grid{grid-template-columns:1fr}.race.primary{grid-column:auto}.candidates{gap:8px}.candidate{padding:11px}.name{font-size:13px}.votes{font-size:20px}.tag{font-size:9px}.seal{width:42px;height:42px}}
 </style>
@@ -73,12 +75,13 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:17px;color:#
   <a class="btn" href="https://votes.decisiondeskhq.com/elections/2026-12-12/louisiana/st-tammany" target="_blank" rel="noopener">Additional results source ↗</a>
  </div>
  <div class="notice"><strong>Live source access:</strong> These publicly available result pages do not require Louisiana SOS media credentials. DDHQ currently lists the sheriff, East St. Tammany City Court, and parishwide sales-tax contests. Its St. Tammany list does not include the 22nd Judicial District Court, Division G, so use the official Louisiana results portal for that contest. Figures remain unofficial until certified.</div>
- <div class="update"><span>Dashboard loaded: <span id="loaded">—</span></span><span>Public results sources linked below</span></div>
+ <div class="update"><span>Dashboard loaded: <span id="loaded">—</span></span><span>Auto-refreshes public result panels every 60 seconds</span></div>
 </section>
 <section class="source">
  <h3>Live public results · Decision Desk HQ</h3>
- <p>These are public race-result pages. If the embedded view is blocked by the provider, use the matching Open Live Results link to view the same live source directly.</p>
+ <p>These public race-result pages are refreshed automatically every 60 seconds. When the provider posts new totals, the embedded panels will pick them up without you needing to reload this dashboard. If an embedded view is blocked, use its Open Live Results link.</p>
  <div class="actions">
+  <a class="btn" href="https://voterportal.sos.la.gov/graphical" target="_blank" rel="noopener">Division G · Official SOS results ↗</a>
   <a class="btn gold" href="https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-st-tammany-parish-sheriff-runoff" target="_blank" rel="noopener">Sheriff · Open live results ↗</a>
   <a class="btn" href="https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-east-st-tammany-city-court-judge-runoff" target="_blank" rel="noopener">City Court Judge · Open live results ↗</a>
   <a class="btn" href="https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-st-tammany-parish-proposition-025-su-tax-nonpartisan-ballot-question" target="_blank" rel="noopener">0.25% Sales Tax · Open live results ↗</a>
@@ -92,8 +95,10 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:17px;color:#
 <footer><span>St. Tammany Parish Election Results · December 12, 2026</span><span>Primary source: <a href="https://voterportal.sos.la.gov/graphical">Louisiana Secretary of State</a></span></footer>
 </main>
 <script>
-document.getElementById('loaded').textContent=new Date().toLocaleString('en-US',{timeZone:'America/Chicago',dateStyle:'medium',timeStyle:'medium',timeZoneName:'short'});
-
+function stamp(){document.getElementById('loaded').textContent=new Date().toLocaleString('en-US',{timeZone:'America/Chicago',dateStyle:'medium',timeStyle:'medium',timeZoneName:'short'});}
+stamp();
+const liveFrames=[...document.querySelectorAll('.embed-card iframe')];
+setInterval(()=>{liveFrames.forEach(frame=>{try{frame.contentWindow.location.reload();}catch(_){frame.src=frame.src;}});stamp();},60000);
 </script>
 </body>
 </html>
