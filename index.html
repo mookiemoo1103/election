@@ -4,102 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071426">
-<title>St. Tammany Election Results | Election Night</title>
+<title>St. Tammany Parish Election Results</title>
 <style>
-:root{color-scheme:dark;--bg:#071426;--panel:#10233b;--panel2:#132b47;--line:#25415e;--muted:#9db0c5;--white:#f4f8fc;--gold:#f5bd55;--blue:#4fa5ff;--red:#e96b70;--green:#54c79a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#173657 0,transparent 42%),linear-gradient(150deg,#071426,#0b1a2d 60%,#071426);color:var(--white);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-.wrap{max-width:1180px;margin:auto;padding:28px 22px 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:20px}
-.brand{display:flex;align-items:center;gap:14px}.seal{width:48px;height:48px;border:1px solid #52708e;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#183957,#0d2037);font-size:25px}
-.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}.brand h1{font-size:clamp(19px,3vw,27px);margin:2px 0 0;letter-spacing:-.035em}
-.live{display:flex;align-items:center;gap:9px;color:#c9d7e6;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.dot{width:9px;height:9px;background:var(--green);border-radius:50%;box-shadow:0 0 0 5px #54c79a20;animation:pulse 1.7s infinite}@keyframes pulse{50%{box-shadow:0 0 0 9px #54c79a08}}
-.hero{padding:28px 0 24px;display:flex;align-items:end;justify-content:space-between;gap:20px}.hero h2{font-size:clamp(28px,5vw,43px);line-height:1.06;letter-spacing:-.05em;margin:8px 0}.hero p{color:var(--muted);margin:0}.date{color:#d6e3ef;text-align:right;font-size:13px;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.race{background:linear-gradient(145deg,#142b45,#0d2036);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 14px 40px #0002;position:relative;overflow:hidden}.race.primary{grid-column:1/-1;border-color:#896c39;background:linear-gradient(120deg,#1a3551,#11243a 62%,#2a2a2a)}.race.primary:after{content:"";position:absolute;right:-50px;top:-80px;width:250px;height:250px;border-radius:50%;border:1px solid #f5bd5525;box-shadow:0 0 0 25px #f5bd5508,0 0 0 55px #f5bd5505;pointer-events:none}
-.racehead{display:flex;align-items:start;justify-content:space-between;gap:12px;position:relative;z-index:1}.num{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.15em}.race h3{margin:4px 0 0;font-size:clamp(17px,2.4vw,22px);letter-spacing:-.025em}.tag{font-size:10px;color:#c7d5e4;border:1px solid #48617a;border-radius:30px;padding:5px 9px;white-space:nowrap}
-.candidates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;position:relative;z-index:1}.candidate{background:#07172975;border:1px solid #28445f;border-radius:12px;padding:14px}.name{font-weight:750;font-size:15px}.party{font-size:11px;color:var(--muted);margin-top:2px}.result{display:flex;justify-content:space-between;align-items:baseline;margin-top:13px}.votes{font-size:23px;font-weight:800;letter-spacing:-.04em}.pct{font-size:13px;color:var(--muted);font-weight:700}.track{height:8px;background:#253b51;border-radius:20px;overflow:hidden;margin-top:9px}.fill{height:100%;width:0;background:linear-gradient(90deg,#4a91d7,#72c4ff);border-radius:20px}.candidate:nth-child(2) .fill{background:linear-gradient(90deg,#b76a69,#f29a88)}
-.pending{font-size:12px;color:#9db0c5;margin-top:9px}.footnote{margin-top:12px;color:#8299af;font-size:11px}
-.propbox{margin-top:18px;padding:14px;border-radius:12px;background:#07172975;border:1px solid #28445f;position:relative;z-index:1}.propquestion{font-size:13px;color:#d3e0ed}.yesno{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.yn{padding:12px;border:1px solid #28445f;border-radius:10px}.yn strong{font-size:17px}.yn span{float:right;color:var(--muted);font-size:13px}
-.source{margin-top:22px;background:#0b1d31;border:1px solid var(--line);border-radius:16px;padding:20px}.source h3{margin:0 0 6px;font-size:18px}.source p{margin:0;color:var(--muted);font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #3c5c7c;color:#edf6ff;background:#16314d;padding:10px 14px;border-radius:10px;font-weight:700;font-size:13px}.btn.gold{background:#e9b650;color:#182538;border-color:#e9b650}.update{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px;color:#8098af;font-size:11px}
-.notice{margin-top:16px;padding:13px 15px;border-left:3px solid var(--gold);background:#f5bd550d;color:#c5d3e1;font-size:12px;border-radius:0 9px 9px 0}
-.embed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.embed-card{min-width:0;border:1px solid var(--line);border-radius:12px;background:#07172975;padding:12px}.embed-card strong{display:block;font-size:13px;margin-bottom:10px}.embed-card iframe{display:block;width:100%;height:440px;border:1px solid #29445e;border-radius:8px;background:#fff}
-@media(max-width:850px){.embed-grid{grid-template-columns:1fr}.embed-card iframe{height:520px}}
-footer{margin-top:30px;border-top:1px solid var(--line);padding-top:17px;color:#7189a2;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:#9bb9d4}
-@media(max-width:680px){.wrap{padding:18px 13px 40px}.top{align-items:flex-start}.live{font-size:10px}.hero{display:block}.date{text-align:left;margin-top:12px}.grid{grid-template-columns:1fr}.race.primary{grid-column:auto}.candidates{gap:8px}.candidate{padding:11px}.name{font-size:13px}.votes{font-size:20px}.tag{font-size:9px}.seal{width:42px;height:42px}}
+:root{color-scheme:dark;--line:#294763;--muted:#9db0c5;--white:#f4f8fc;--gold:#f5bd55;--green:#54c79a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#173657 0,transparent 42%),linear-gradient(150deg,#071426,#0b1a2d 60%,#071426);color:var(--white);font:14px/1.4 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{max-width:1500px;margin:auto;padding:16px 20px 22px}
+.page-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:0 2px 12px;border-bottom:1px solid var(--line)}
+.page-title h1{font-size:clamp(19px,2vw,25px);line-height:1.15;margin:0;letter-spacing:-.035em}
+.date{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
+.race{background:linear-gradient(145deg,#142b45,#0d2036);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 10px 28px #0002;min-width:0;display:flex;flex-direction:column}
+.race.primary{border-color:#896c39;background:linear-gradient(120deg,#1a3551,#11243a 62%,#202a35)}
+.racehead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.num{font-size:10px;color:var(--gold);font-weight:800;letter-spacing:.13em}
+.race h2{margin:3px 0 0;font-size:clamp(16px,1.65vw,20px);line-height:1.2;letter-spacing:-.02em}
+.tag{font-size:9px;color:#c7d5e4;border:1px solid #48617a;border-radius:30px;padding:4px 8px;white-space:nowrap;font-weight:700}
+.candidates{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:1}
+.candidate{background:#07172985;border:1px solid #28445f;border-radius:10px;padding:11px;min-width:0;display:flex;flex-direction:column}
+.name{font-weight:750;font-size:clamp(13px,1.25vw,16px);line-height:1.2}
+.party{font-size:10px;color:var(--muted);margin-top:3px}
+.result{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:auto;padding-top:12px}
+.votes{font-size:clamp(21px,2.1vw,28px);font-weight:850;letter-spacing:-.04em}
+.pct{font-size:12px;color:var(--muted);font-weight:700}
+.track{height:7px;background:#253b51;border-radius:20px;overflow:hidden;margin-top:7px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#4a91d7,#72c4ff);border-radius:20px}
+.candidate:nth-child(2) .fill{background:linear-gradient(90deg,#b76a69,#f29a88)}
+.pending{font-size:10px;color:#91a7bc;margin-top:7px}
+.proposition-copy{font-size:11px;color:#cbd8e5;margin:0 0 10px;max-width:900px}
+.yesno{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:1}
+.yn{padding:12px;background:#07172985;border:1px solid #28445f;border-radius:10px;display:flex;flex-direction:column;justify-content:center}
+.yn-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.yn strong{font-size:20px}.yn span{color:var(--muted);font-size:12px}
+@media(max-width:700px){.wrap{padding:12px}.page-title{align-items:flex-start;flex-direction:column;gap:5px}.grid{grid-template-columns:1fr;grid-template-rows:auto}.race{padding:13px}.race h2{font-size:17px}.name{font-size:13px}.votes{font-size:22px}}
 </style>
 </head>
 <body>
-<!-- GitHub Pages deployment trigger: site publication enabled. -->
 <main class="wrap">
-<header class="top">
- <div class="brand"><div class="seal">✦</div><div><div class="eyebrow">Election Night • Louisiana</div><h1>St. Tammany Parish Results</h1></div></div>
- <div class="live"><span class="dot"></span> Results desk</div>
+<header class="page-title">
+ <h1>St. Tammany Parish Election Results</h1>
+ <div class="date">December 12, 2026 · Louisiana</div>
 </header>
-<section class="hero">
- <div><div class="eyebrow">Saturday, December 12, 2026</div><h2>Your parish.<br> Your election results.</h2><p>Focused coverage of four St. Tammany Parish contests.</p></div>
- <div class="date"><strong>ST. TAMMANY PARISH</strong><br>Louisiana · Central Time</div>
-</section>
-<section class="grid" aria-label="Election contests">
- <article class="race primary" data-race="sheriff">
-  <div class="racehead"><div><div class="num">01 / PARISHWIDE</div><h3>St. Tammany Parish Sheriff</h3></div><span class="tag">RUNOFF</span></div>
+<section class="grid" aria-label="Election results">
+ <article class="race primary">
+  <div class="racehead"><div><div class="num">PARISHWIDE · 01</div><h2>St. Tammany Parish Sheriff</h2></div><span class="tag">RUNOFF</span></div>
   <div class="candidates">
-   <div class="candidate"><div class="name">Robert Hodges</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Awaiting official vote totals</div></div>
-   <div class="candidate"><div class="name">Daniel Seuzeneau</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Awaiting official vote totals</div></div>
-  </div><div class="footnote">Winner completes the remainder of the current term.</div>
+   <div class="candidate"><div class="name">Robert Hodges</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Votes not yet reported</div></div>
+   <div class="candidate"><div class="name">Daniel Seuzeneau</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Votes not yet reported</div></div>
+  </div>
  </article>
  <article class="race">
-  <div class="racehead"><div><div class="num">02 / JUDICIAL</div><h3>22nd Judicial District Court</h3></div><span class="tag">DIVISION G</span></div>
+  <div class="racehead"><div><div class="num">JUDICIAL · 02</div><h2>22nd Judicial District Court</h2></div><span class="tag">DIVISION G</span></div>
   <div class="candidates">
-   <div class="candidate"><div class="name">“Ben” Clayton</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Awaiting official vote totals</div></div>
-   <div class="candidate"><div class="name">Amanda A. Trosclair</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Awaiting official vote totals</div></div>
+   <div class="candidate"><div class="name">“Ben” Clayton</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Votes not yet reported</div></div>
+   <div class="candidate"><div class="name">Amanda A. Trosclair</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Votes not yet reported</div></div>
   </div>
  </article>
- <article class="race" data-race="city_court">
-  <div class="racehead"><div><div class="num">03 / EAST ST. TAMMANY</div><h3>City Court Judge</h3></div><span class="tag">RUNOFF</span></div>
+ <article class="race">
+  <div class="racehead"><div><div class="num">EAST ST. TAMMANY · 03</div><h2>City Court Judge</h2></div><span class="tag">RUNOFF</span></div>
   <div class="candidates">
-   <div class="candidate"><div class="name">d’Andrea McMooain Chatman</div><div class="party">Democrat</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Awaiting official vote totals</div></div>
-   <div class="candidate"><div class="name">Tracey Turgeau Powell</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Awaiting official vote totals</div></div>
+   <div class="candidate"><div class="name">d’Andrea McMooain Chatman</div><div class="party">Democrat</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Votes not yet reported</div></div>
+   <div class="candidate"><div class="name">Tracey Turgeau Powell</div><div class="party">Republican</div><div class="result"><strong class="votes">—</strong><span class="pct">—%</span></div><div class="track"><div class="fill"></div></div><div class="pending">Votes not yet reported</div></div>
   </div>
  </article>
- <article class="race" data-race="proposition" style="grid-column:1/-1">
-  <div class="racehead"><div><div class="num">04 / PARISHWIDE PROPOSITION</div><h3>0.25% Sales &amp; Use Tax</h3></div><span class="tag">5 YEARS</span></div>
-  <div class="propbox"><div class="propquestion">Proposed five-year parishwide sales and use tax, beginning April 1, 2027. Proceeds would support criminal prosecution and court services, including the District Attorney, 22nd Judicial District Courts, Justice Center, DNA Lab, Coroner’s Office and Parish Correctional Facility.</div>
-   <div class="yesno"><div class="yn"><strong>YES</strong><span>— votes · —%</span><div class="track"><div class="fill"></div></div></div><div class="yn"><strong>NO</strong><span>— votes · —%</span><div class="track"><div class="fill"></div></div></div></div>
+ <article class="race">
+  <div class="racehead"><div><div class="num">PARISHWIDE · 04</div><h2>0.25% Sales &amp; Use Tax</h2></div><span class="tag">5 YEARS</span></div>
+  <p class="proposition-copy">Proposed five-year parishwide tax beginning April 1, 2027, supporting prosecution and court services.</p>
+  <div class="yesno">
+   <div class="yn"><div class="yn-top"><strong>YES</strong><span>— votes · —%</span></div><div class="track"><div class="fill"></div></div></div>
+   <div class="yn"><div class="yn-top"><strong>NO</strong><span>— votes · —%</span></div><div class="track"><div class="fill"></div></div></div>
   </div>
  </article>
 </section>
-<section class="source">
- <h3>Official election results</h3>
- <p>Louisiana Secretary of State is the authoritative source for reported vote totals. Open the live results portal to view the latest official returns and select the December 12, 2026 election and St. Tammany Parish.</p>
- <div class="actions">
-  <a class="btn gold" href="https://voterportal.sos.la.gov/graphical" target="_blank" rel="noopener">Open Louisiana official live results ↗</a>
-  <a class="btn" href="https://www.stprov.org/" target="_blank" rel="noopener">St. Tammany Registrar of Voters ↗</a>
-  <a class="btn" href="https://votes.decisiondeskhq.com/elections/2026-12-12/louisiana/st-tammany" target="_blank" rel="noopener">DDHQ live results ↗</a>
-  <a class="btn" href="https://votes.decisiondeskhq.com/elections/2026-12-12/louisiana/st-tammany" target="_blank" rel="noopener">Additional results source ↗</a>
- </div>
- <div class="notice"><strong>Live source access:</strong> These publicly available result pages do not require Louisiana SOS media credentials. DDHQ currently lists the sheriff, East St. Tammany City Court, and parishwide sales-tax contests. Its St. Tammany list does not include the 22nd Judicial District Court, Division G, so use the official Louisiana results portal for that contest. Figures remain unofficial until certified.</div>
- <div class="update"><span>Dashboard loaded: <span id="loaded">—</span></span><span>Auto-refreshes public result panels every 15 seconds</span></div>
-</section>
-<section class="source">
- <h3>Live public results · Decision Desk HQ</h3>
- <p>These public race-result pages are refreshed automatically every 15 seconds. When the provider posts new totals, the embedded panels will pick them up without you needing to reload this dashboard. If an embedded view is blocked, use its Open Live Results link.</p>
- <div class="actions">
-  <a class="btn" href="https://voterportal.sos.la.gov/graphical" target="_blank" rel="noopener">Division G · Official SOS results ↗</a>
-  <a class="btn gold" href="https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-st-tammany-parish-sheriff-runoff" target="_blank" rel="noopener">Sheriff · Open live results ↗</a>
-  <a class="btn" href="https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-east-st-tammany-city-court-judge-runoff" target="_blank" rel="noopener">City Court Judge · Open live results ↗</a>
-  <a class="btn" href="https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-st-tammany-parish-proposition-025-su-tax-nonpartisan-ballot-question" target="_blank" rel="noopener">0.25% Sales Tax · Open live results ↗</a>
- </div>
- <div class="embed-grid">
-  <div class="embed-card"><strong>St. Tammany Parish Sheriff</strong><iframe title="DDHQ St. Tammany Sheriff live results" loading="lazy" src="https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-st-tammany-parish-sheriff-runoff"></iframe></div>
-  <div class="embed-card"><strong>East St. Tammany City Court Judge</strong><iframe title="DDHQ East St. Tammany City Court Judge live results" loading="lazy" src="https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-east-st-tammany-city-court-judge-runoff"></iframe></div>
-  <div class="embed-card"><strong>Parishwide 0.25% Sales &amp; Use Tax</strong><iframe title="DDHQ St. Tammany 0.25 percent sales tax live results" loading="lazy" src="https://votes.decisiondeskhq.com/races/2026-12-12/louisiana-st-tammany-parish-proposition-025-su-tax-nonpartisan-ballot-question"></iframe></div>
- </div>
-</section>
-<footer><span>St. Tammany Parish Election Results · December 12, 2026</span><span>Primary source: <a href="https://voterportal.sos.la.gov/graphical">Louisiana Secretary of State</a></span></footer>
 </main>
-<script>
-function stamp(){document.getElementById('loaded').textContent=new Date().toLocaleString('en-US',{timeZone:'America/Chicago',dateStyle:'medium',timeStyle:'medium',timeZoneName:'short'});}
-stamp();
-const liveFrames=[...document.querySelectorAll('.embed-card iframe')];
-setInterval(()=>{liveFrames.forEach(frame=>{try{frame.contentWindow.location.reload();}catch(_){frame.src=frame.src;}});stamp();},15000);
-</script>
 </body>
 </html>
